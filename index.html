@@ -65,6 +65,28 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+
+    <!-- Smartsupp live chat: public site only (not the admin console), loaded after the page is ready. -->
+    <script type="text/javascript">
+      (function () {
+        if (/^\/private-user\/?$/i.test(window.location.pathname)) return;
+        var load = function () {
+          var _smartsupp = (window._smartsupp = window._smartsupp || {});
+          _smartsupp.key = '7ebb66f4be67cceb348fc25e03a8213733133d1a';
+          window.smartsupp || (function (d) {
+            var s, c, o = (window.smartsupp = function () { o._.push(arguments); });
+            o._ = [];
+            s = d.getElementsByTagName('script')[0]; c = d.createElement('script');
+            c.type = 'text/javascript'; c.charset = 'utf-8'; c.async = true;
+            c.src = 'https://www.smartsuppchat.com/loader.js?';
+            s.parentNode.insertBefore(c, s);
+          })(document);
+        };
+        if (document.readyState === 'complete') load();
+        else window.addEventListener('load', load);
+      })();
+    </script>
+    <noscript>Powered by <a href="https://www.smartsupp.com" target="_blank" rel="noopener">Smartsupp</a></noscript>
     <noscript>Powered by <a href="https://coretexcoregroup.com" target="_blank" rel="noopener">Coretex Core Group</a></noscript>
   </body>
 </html>
