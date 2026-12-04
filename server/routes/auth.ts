@@ -26,7 +26,12 @@ authRouter.post('/login', loginLimiter, async (req: Request, res: Response) => {
     // runs, since ES module imports are hoisted above the rest of the importing module's
     // code. A module-level `const ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH`
     // would have permanently captured `undefined`, no matter how correct the .env file was.
-    const adminPasswordHash = process.env.ADMIN_PASSWORD_HASH;
+    // ADMIN_PASSWORD_HASH_B64 (base64 of the bcrypt hash) takes priority: some hosts expand or strip
+    // the `$` characters in a raw bcrypt hash, and base64 contains none.
+    const b64Hash = process.env.ADMIN_PASSWORD_HASH_B64?.trim();
+    const adminPasswordHash = b64Hash
+      ? Buffer.from(b64Hash, 'base64').toString('utf8').trim()
+      : process.env.ADMIN_PASSWORD_HASH;
     if (!adminPasswordHash) {
       // Misconfiguration, not a client error — fail closed rather than silently accepting
       // any password because the hash never got set.
